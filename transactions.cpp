@@ -7,7 +7,7 @@ using namespace std;
 
 int main() {
 
-    char sbts;
+    char sbts;  //ung sbts para lang sa switch case meaning lang niya is student budget tracking system
 
     float totalIncome = 0.0;
     float totalExpense = 0.0;
