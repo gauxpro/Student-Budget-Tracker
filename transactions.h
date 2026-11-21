@@ -1,4 +1,3 @@
-#pragma once
 #ifndef transactions_h
 #define transactions_h
 
