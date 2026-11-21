@@ -6,9 +6,7 @@
 
 using namespace std;
 
-// ------------------------------------------------------------
-// MENU
-// ------------------------------------------------------------
+//MENU
 void displayMenu() {
     cout << "\n=============================\n";
     cout << "   STUDENT BUDGET TRACKER\n";
@@ -26,9 +24,7 @@ void pauseScreen() {
     cin.get();
 }
 
-// ------------------------------------------------------------
-// INPUT VALIDATION
-// ------------------------------------------------------------
+//INPUT VALIDATION
 void clearInputBuffer() {
     cin.clear();                                         // reset fail state
     cin.ignore(numeric_limits<streamsize>::max(), '\n'); // discard leftovers
@@ -146,11 +142,8 @@ string getNonEmptyString(const string& prompt) {
     return text;
 }
 
-// ------------------------------------------------------------
 // REPORTING
-// ------------------------------------------------------------
-// Prints one "spent / budget (percent)" line. Skips the percentage
-// if the budget is 0 to avoid dividing by zero.
+// Prints one "spent / budget (percent)" line. Skips the percentage if the budget is 0 to avoid dividing by zero.
 static void printBudgetLine(const string& label, double spent, double budget) {
     cout << left << setw(16) << label << right << fixed << setprecision(2)
          << setw(10) << spent << " / " << setw(10) << budget;
