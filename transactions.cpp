@@ -43,6 +43,7 @@ int main() {
         totalExpense = allExpense(totalExpense, expenseAmount);
         dailySpent = dtdSpent(dailySpent, expenseAmount);
         monthlySpent = monSpent(monthlySpent, expenseAmount);
+        break;
 
     }
 
