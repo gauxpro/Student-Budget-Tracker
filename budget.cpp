@@ -3,7 +3,7 @@
 #include <iomanip>
 #include <iostream>
 using namespace std;
-
+//budget config limits, asks user for each limit and stores value in 'limits'
 void inputBudgetLimits(BudgetLimits &limits) {
     cout << "Enter daily budget limit: ";
     cin >> limits.daily;
@@ -16,14 +16,15 @@ void inputBudgetLimits(BudgetLimits &limits) {
 
     cout << "Budgets updated successfully!\n";
 }
-
+// warning triggers
 void recordExpense(double amount, double &totalExpense,
                    double &dailySpent,double &monthlySpent) {
     totalExpense = totalExpense + amount;
     dailySpent = dailySpent + amount;
     monthlySpent = monthlySpent + amount;
 }
-
+// checks spending against the limits using elseif, daily limit is checked first
+// if both limits r exceeded, it only outputs DAILY_EXCEEDED
 BudgetStatus checkBudgetThreshold(double dailySpent, double dailyBudget,
                                   double monthlySpent, double monthlyBudget) {
     if (dailySpent > dailyBudget) {
@@ -34,7 +35,7 @@ BudgetStatus checkBudgetThreshold(double dailySpent, double dailyBudget,
         return BudgetStatus::WITHIN_BUDGET;
     }
 }
-
+// prints value stored in checkbudget.threshold
 void printBudgetStatus(BudgetStatus status) {
     if (status == BudgetStatus::DAILY_EXCEEDED) {
         cout << "WARNING: You have exceeded your daily budget limit!\n";
@@ -44,7 +45,7 @@ void printBudgetStatus(BudgetStatus status) {
         cout << "Expense logged successfully. You are within your budget.\n";
     }
 }
-
+// goal calc & percentage formulas
 double calculatePercentage(double part, double whole) {
     if (whole <= 0) {
         return 0.0;
@@ -65,7 +66,7 @@ GoalStatus checkGoalStatus(double goalCurrent, double goalTarget) {
         return GoalStatus::IN_PROGRESS;
     }
 }
-
+// prints goal progress and message
 void printGoalProgress(double goalCurrent, double goalTarget) {
     GoalStatus status = checkGoalStatus(goalCurrent, goalTarget);
 
@@ -75,7 +76,7 @@ void printGoalProgress(double goalCurrent, double goalTarget) {
     }
 
     double progressPercentage = calculatePercentage(goalCurrent, goalTarget);
-
+// can change setprecision for decimals
     cout << fixed << setprecision(0);
     cout << "Current Goal Progress (%): " << progressPercentage << "\n";
 
