@@ -1,8 +1,13 @@
+// main.cpp
+// Student Budget & Financial Tracker
+// Main program loop and routing engine.
+// Matched to: persistence.h, transactions.h, budget.h
+
 #include <iostream>
 #include <string>
 
-#include "ui_helpers.h"     // FinancialData struct, menu, validation, summary (gaux)
-#include "persistence.h"    // loadData(double&), saveData(double)             (amrie)
+#include "ui_helpers.h"     // FinancialData struct, menu, validation, summary (gaux :D )
+#include "persistence.h"    // loadData(file, data), saveData(file, data)      (amrie)
 #include "transactions.h"   // addIncome(), allExpense(), dtdSpent(), monSpent() (emmy)
 #include "budget.h"         // BudgetLimits, inputBudgetLimits(), checkBudgetThreshold(),
                             // printBudgetStatus(), printGoalProgress()        (amrie)
@@ -21,16 +26,19 @@ int main() {
     int incomeSource = 0;
     string expenseCategory;
 
-    // persistence.h only saves/loads ONE number (balance).
-    // Loaded balance becomes the opening income so net balance stays correct.
+    // value (income, expenses, budgets, goals) into data
+    const string DATA_FILE = "financial_data.txt";
     cout << "Loading user data and previous records from local files...\n";
-    double balance = 0.0;
-    loadData(balance);          // prints its own "loaded" / "no previous data" message
-    data.totalIncome = balance;
+    loadData(DATA_FILE, data);   
+
+    // keep the budget limits struct in sync with what was loaded
+    limits.daily   = data.dailyBudget;
+    limits.monthly = data.monthlyBudget;
+    limits.annual  = data.annualBudget;
 
     cout << "Welcome to Student Budget & Financial Tracker!\n";
 
-    // MAIN APPLICATION LOOP
+    // MAIN APP LOOP
     do {
         displayMenu();
         int choice = getMenuChoice(1, 6);   // validation loop lives inside
@@ -87,7 +95,7 @@ int main() {
             case 6:
                 // DATA PERSISTENCE AND EXIT HANDLING
                 cout << "Saving data to local storage... Exiting application. Goodbye!\n";
-                saveData(data.totalIncome - data.totalExpense);   // saves net balance
+                saveData(DATA_FILE, data);   // saves everything in the struct
                 running = false;
                 break;
 
